@@ -7,10 +7,12 @@ import mongoose from 'mongoose';
 import dns from 'node:dns';
 
 // Fix for Windows DNS resolution with MongoDB Atlas SRV records
-try {
-  dns.setServers(['8.8.8.8', '1.1.1.1']);
-} catch {
-  // Ignore in restricted environments
+if (process.platform === 'win32') {
+  try {
+    dns.setServers(['8.8.8.8', '1.1.1.1']);
+  } catch {
+    // Ignore in restricted environments
+  }
 }
 
 const MONGODB_URI =
